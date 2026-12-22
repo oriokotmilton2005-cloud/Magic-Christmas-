@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a00050">
+<title>Magic Christmas by Oriokot Milton</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+ background:linear-gradient(-45deg,#ff004c,#ff8c00,#ffe600,#00d084,#00baff,#a000d4,#ff1493);
+ background-size:800% 800%;
+ animation:gradient 3s ease infinite;
+}
+@keyframes gradient{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+h1{
+ color:#ffe98a;
+ text-shadow:2px 3px 9px #000;
+ font-size:clamp(25px,6vw,38px);
+}
+h2{color:#ffe98a}
+p{line-height:1.7}
+button,.upload{
+ display:inline-block;
+ padding:13px 19px;
+ margin:7px;
+ border:2px solid #fff0a0;
+ border-radius:30px;
+ background:linear-gradient(45deg,#ffdf00,#ff8800,#ffcc33);
+ color:#50002c;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 4px 15px #0008;
+}
+button:active{transform:scale(.94)}
+input,textarea{
+ width:90%;
+ max-width:450px;
+ padding:13px;
+ margin:9px;
+ border:2px solid gold;
+ border-radius:12px;
+ font-size:16px;
+}
+textarea{min-height:100px}
+section{padding:24px 12px}
+.card{
+ max-width:680px;
+ margin:22px auto;
+ padding:22px 14px;
+ border:2px solid gold;
+ border-radius:24px;
+ background:#22002bdc;
+ box-shadow:0 8px 30px #0008;
+}
+.hidden{display:none!important}
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(-45deg,#65002b,#a00060,#160044,#006044);
+ background-size:500% 500%;
+ animation:gradient 2.5s ease infinite;
+}
+#intro h1,#intro p,#key,#unlock{position:relative;z-index:10}
+#key{font-size:65px;animation:keyFloat 1s infinite alternate}
+@keyframes keyFloat{to{transform:translateY(-12px) rotate(15deg)}}
+.doorStage{position:absolute;inset:0;display:flex;perspective:1500px}
+.door{
+ position:relative;width:50%;height:100%;border:9px ridge #f5c542;
+ background:linear-gradient(90deg,#390d07,#a82d13,#541006);
+ box-shadow:inset 0 0 45px #000;
+ transition:transform 2.5s cubic-bezier(.7,0,.2,1);
+}
+.door.left{transform-origin:left center;border-right:4px solid gold}
+.door.right{transform-origin:right center;border-left:4px solid gold}
+.door.left.open{transform:rotateY(-115deg)}
+.door.right.open{transform:rotateY(115deg)}
+.door:before{
+ content:"🎄";position:absolute;left:50%;top:42%;
+ transform:translate(-50%,-50%);font-size:clamp(65px,16vw,130px);
+}
+.door:after{
+ content:"✦ ✦ ✦";position:absolute;top:67%;left:50%;
+ transform:translateX(-50%);color:gold;font-size:25px;white-space:nowrap;
+}
+#unlock{margin-top:12px}
+.tree{
+ font-size:clamp(100px,25vw,165px);line-height:1.2;
+ filter:drop-shadow(0 0 18px gold);animation:treeGlow 1s infinite alternate;
+}
+@keyframes treeGlow{to{filter:drop-shadow(0 0 35px yellow)}}
+.decor{font-size:27px;letter-spacing:4px;animation:decorGlow 1.5s infinite alternate}
+@keyframes decorGlow{to{filter:brightness(1.6)}}
+.santa{
+ width:250px;height:340px;position:relative;margin:15px auto;
+ animation:santaDance .55s infinite alternate;transform-origin:bottom;
+ filter:drop-shadow(0 10px 15px #0008);
+}
+@keyframes santaDance{
+ 0%{transform:rotate(-9deg) translateY(0)}
+ 50%{transform:rotate(8deg) translateY(-10px)}
+ 100%{transform:rotate(-5deg) translateY(0)}
+}
+.santaHead{
+ position:absolute;top:10px;left:79px;width:95px;height:100px;
+ border-radius:48% 48% 45% 45%;background:linear-gradient(120deg,#ffd1a4,#d98555);
+ border:5px solid white;z-index:3;
+}
+.santaHat{
+ position:absolute;top:-35px;left:3px;width:85px;height:50px;
+ background:linear-gradient(120deg,#ff001e,#a60018);border-radius:70% 10% 0 0;
+ transform:rotate(-12deg);
+}
+.santaHat:after{
+ content:"";position:absolute;top:-12px;right:-13px;width:27px;height:27px;
+ border-radius:50%;background:white;
+}
+.santaHat:before{
+ content:"";position:absolute;bottom:-7px;left:-5px;width:95px;height:16px;
+ border-radius:20px;background:white;
+}
+.eyes{position:absolute;top:37px;left:20px;font-size:18px;color:#222}
+.nose{position:absolute;top:52px;left:42px;font-size:19px}
+.beard{
+ position:absolute;bottom:-16px;left:8px;width:70px;height:47px;
+ background:white;border-radius:15px 15px 45px 45px;box-shadow:inset 0 -5px 5px #ddd;
+}
+.mustache{position:absolute;top:60px;left:17px;font-size:22px;color:white}
+.bodySanta{
+ position:absolute;top:110px;left:52px;width:145px;height:125px;
+ background:linear-gradient(110deg,#e90021,#990016);border:8px solid white;
+ border-radius:40px 40px 20px 20px;z-index:2;box-shadow:inset 0 0 15px #700;
+}
+.belt{position:absolute;top:58px;left:0;width:100%;height:18px;background:#171717}
+.buckle{position:absolute;top:53px;left:54px;width:29px;height:29px;border:6px solid gold}
+.arm{
+ position:absolute;top:122px;width:32px;height:105px;border-radius:25px;
+ background:linear-gradient(90deg,#d00020,#ff233a);border:6px solid white;
+ transform-origin:top center;z-index:1;
+}
+.arm:after{
+ content:"";position:absolute;bottom:-12px;left:-5px;width:35px;height:30px;
+ border-radius:50%;background:#fff;
+}
+.arm.left{left:28px;animation:armLeft .45s infinite alternate}
+.arm.right{right:25px;animation:armRight .45s infinite alternate}
+@keyframes armLeft{from{transform:rotate(50deg)}to{transform:rotate(-75deg)}}
+@keyframes armRight{from{transform:rotate(-50deg)}to{transform:rotate(75deg)}}
+.leg{
+ position:absolute;top:222px;width:38px;height:83px;background:linear-gradient(90deg,#333,#090909);
+ border-radius:15px;transform-origin:top center;
+}
+.leg.left{left:83px;animation:legLeft .4s infinite alternate}
+.leg.right{right:82px;animation:legRight .4s infinite alternate}
+@keyframes legLeft{from{transform:rotate(30deg)}to{transform:rotate(-38deg)}}
+@keyframes legRight{from{transform:rotate(-30deg)}to{transform:rotate(38deg)}}
+.shoe{
+ position:absolute;bottom:-5px;left:-12px;width:55px;height:23px;
+ border-radius:25px;background:#090909;border-bottom:5px solid gold;
+}
+#uploadedPhoto{
+ display:none;max-width:230px;max-height:300px;border:5px solid gold;
+ border-radius:20px;margin:15px;animation:photoDance .5s infinite alternate;
+}
+@keyframes photoDance{
+ from{transform:rotate(-8deg) translateY(0)}
+ to{transform:rotate(8deg) translateY(-12px)}
+}
+#flowers{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
+.flower{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(1000deg);opacity:0}}
+footer{
+ padding:30px 10px;color:#fff0a0;font-size:19px;font-weight:bold;
+ text-shadow:2px 2px 5px #000;
+}
+#scrollButton{position:fixed;right:8px;bottom:8px;z-index:100}
+</style>
+</head>
+<body>
+<div id="flowers"></div>
+<div id="intro">
+ <h1>🎄 MAGIC CHRISTMAS 🎄</h1>
+ <div id="key">🗝️</div>
+ <p>Unlock the door to your Christmas surprise!</p>
+ <div class="doorStage">
+  <div class="door left" id="leftDoor"></div>
+  <div class="door right" id="rightDoor"></div>
+ </div>
+ <button id="unlock" onclick="openDoor()">🔑 UNLOCK &amp; OPEN DOOR</button>
+</div>
+<main id="mainContent" class="hidden">
+<section>
+ <h1>🎄✨ MERRY CHRISTMAS ✨🎄</h1>
+ <div class="decor">🌺 🌹 💐 🌸 🌼 🌺 🌷</div>
+ <div class="tree">🎄</div>
+ <h2>WELCOME TO THE CHRISTMAS MAGIC!</h2>
+ <p>Love, happiness, peace and endless blessings!</p>
+ <div class="decor">✨ 🔔 ⭐ 🎁 ⭐ 🔔 ✨</div>
+</section>
+<section>
+ <div class="card">
+  <h2>🎅 THE DANCING SANTA 🎅</h2>
+  <p>Ho! Ho! Ho! Santa is here to celebrate!</p>
+  <div class="santa">
+   <div class="santaHead">
+    <div class="santaHat"></div><div class="eyes">● ●</div><div class="nose">🔴</div>
+    <div class="mustache">〰️</div><div class="beard"></div>
+   </div>
+   <div class="arm left"></div><div class="arm right"></div>
+   <div class="bodySanta"><div class="belt"></div><div class="buckle"></div></div>
+   <div class="leg left"><div class="shoe"></div></div>
+   <div class="leg right"><div class="shoe"></div></div>
+  </div>
+  <h2>🎁 HO! HO! HO! 🎁</h2>
+ </div>
+</section>
+<section>
+ <div class="card">
+  <h2>🌲 CHRISTMAS TREE</h2><div class="tree">🎄</div>
+  <div class="decor">🌟 🎀 🔔 🎁 🌟</div>
+  <p>May your home shine with Christmas joy!</p>
+ </div>
+</section>
+<section>
+ <div class="card">
+  <h2>📸 UPLOAD YOUR PHOTO</h2><p>Choose your photo and watch it dance!</p>
+  <label class="upload" for="photoInput">📷 CHOOSE PHOTO</label>
+  <input id="photoInput" type="file" accept="image/*"><br>
+  <img id="uploadedPhoto" alt="Your dancing photo">
+ </div>
+</section>
+<section>
+ <div class="card">
+  <h2>🎵 CHRISTMAS MUSIC</h2><p>Select a Christmas song from your phone.</p>
+  <label class="upload" for="musicInput">🎶 CHOOSE SONG</label>
+  <input id="musicInput" type="file" accept="audio/*">
+  <p id="musicStatus">No song selected.</p>
+  <button onclick="playMusic()">▶ PLAY</button>
+  <button onclick="pauseMusic()">⏸ PAUSE</button>
+  <audio id="musicPlayer" loop></audio>
+ </div>
+</section>
+<section>
+ <div class="card">
+  <h2>💌 CREATE A CHRISTMAS WISH</h2>
+  <input id="sender" placeholder="Your name">
+  <input id="receiver" placeholder="Receiver's name">
+  <textarea id="message" placeholder="Write your special Christmas message"></textarea>
+  <button onclick="createWish()">✨ CREATE MY WISH</button>
+  <div id="wishResult" style="white-space:pre-line;margin:18px"></div>
+  <button onclick="copyWish()">📋 COPY WISH</button>
+  <button onclick="shareWhatsApp()">🟢 WHATSAPP</button>
+  <button onclick="shareMessenger()">💙 MESSENGER</button>
+ </div>
+</section>
+<section>
+ <div class="card">
+  <div class="decor">🌺 🌹 🌸 🌼 🌷</div><div class="tree">🎄</div>
+  <h1>MERRY CHRISTMAS!</h1><h2>HAPPY NEW YEAR!</h2>
+  <p>May this season bring you peace, happiness, good health, success and abundant blessings.</p>
+  <div class="decor">🎁 ⭐ 🔔 ✨ 🌺</div>
+ </div>
+</section>
+<footer>❤️ Created by Oriokot Milton ❤️<p>Spreading love, joy and Christmas magic!</p></footer>
+</main>
+<button id="scrollButton" onclick="toggleScroll()">⏸ STOP SCROLL</button>
+<script>
+let currentWish="";
+let musicUrl=null;
+let scrolling=false;
+let scrollTimer=null;
+
+function openDoor(){
+ document.getElementById("leftDoor").classList.add("open");
+ document.getElementById("rightDoor").classList.add("open");
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){
+   const ctx=new AC();
+   const buffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length)*0.35;
+   const source=ctx.createBufferSource(),gain=ctx.createGain();
+   source.buffer=buffer;gain.gain.value=0.5;source.connect(gain);gain.connect(ctx.destination);source.start();
+  }
+ }catch(e){}
+ document.getElementById("unlock").disabled=true;
+ setTimeout(()=>{
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("mainContent").classList.remove("hidden");
+  startScroll();
+ },2500);
+}
+
+document.getElementById("photoInput").addEventListener("change",function(e){
+ const file=e.target.files[0];if(!file)return;
+ const img=document.getElementById("uploadedPhoto");
+ img.src=URL.createObjectURL(file);img.style.display="inline-block";
+});
+
+document.getElementById("musicInput").addEventListener("change",function(e){
+ const file=e.target.files[0];if(!file)return;
+ const player=document.getElementById("musicPlayer");
+ if(musicUrl)URL.revokeObjectURL(musicUrl);
+ musicUrl=URL.createObjectURL(file);player.src=musicUrl;
+ document.getElementById("musicStatus").textContent="Selected: "+file.name;
+ player.play().catch(()=>{});
+});
+
+function playMusic(){
+ const player=document.getElementById("musicPlayer");
+ if(!player.src){alert("Choose a song first.");return;}
+ player.play().catch(()=>alert("Tap play again to start."));
+}
+function pauseMusic(){document.getElementById("musicPlayer").pause();}
+
+function createWish(){
+ const sender=document.getElementById("sender").value.trim();
+ const receiver=document.getElementById("receiver").value.trim();
+ const message=document.getElementById("message").value.trim();
+ if(!sender||!receiver||!message){alert("Please fill in all fields.");return;}
+ currentWish="🎄 MERRY CHRISTMAS! 🎄\n\nDear "+receiver+"\n\n"+message+
+ "\n\nWith love from "+sender+"\n\n❤️ Created by Oriokot Milton ❤️";
+ document.getElementById("wishResult").innerText=currentWish;
+}
+function copyWish(){
+ if(!currentWish){alert("Create your wish first.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(currentWish).then(()=>alert("Wish copied!")).catch(fallbackCopy);
+ }else{fallbackCopy();}
+}
+function fallbackCopy(){
+ const area=document.createElement("textarea");area.value=currentWish;
+ document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();
+ alert("Wish copied!");
+}
+function shareWhatsApp(){
+ if(!currentWish){alert("Create your wish first.");return;}
+ const text=currentWish+"\n\nVisit my Christmas website:\n"+location.href;
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+function shareMessenger(){
+ if(!location.href.startsWith("http")){alert("Publish the website online first.");return;}
+ window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank");
+}
+
+const flowerTypes=["🌺","🌸","🌼","🌷","🌹","💐","🌻","💮","✨","❄️"];
+document.addEventListener("pointerdown",function(){
+ for(let i=0;i<40;i++){
+  const flower=document.createElement("div");flower.className="flower";
+  flower.textContent=flowerTypes[Math.floor(Math.random()*flowerTypes.length)];
+  flower.style.left=Math.random()*100+"vw";
+  flower.style.fontSize=(20+Math.random()*30)+"px";
+  flower.style.animationDuration=(3+Math.random()*4)+"s";
+  document.getElementById("flowers").appendChild(flower);
+  setTimeout(()=>flower.remove(),7500);
+ }
+});
+
+function startScroll(){
+ if(scrolling)return;
+ scrolling=true;document.getElementById("scrollButton").textContent="⏸ STOP SCROLL";
+ scrollTimer=setInterval(()=>{
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3){stopScroll();return;}
+  window.scrollBy(0,1);
+ },30);
+}
+function stopScroll(){
+ scrolling=false;if(scrollTimer)clearInterval(scrollTimer);scrollTimer=null;
+ document.getElementById("scrollButton").textContent="▶ START SCROLL";
+}
+function toggleScroll(){if(scrolling)stopScroll();else startScroll();}
+</script>
+</body>
+</html>
